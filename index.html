@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morning Flow - Run For Recovery</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Billabong&display=swap" rel="stylesheet">
+<style>
+:root {
+  --accent:#FF6F61;
+  --accent2:#FFD194;
+  --bg-dark:#000;
+  --text-dark:#fff;
+  --glass-dark:rgba(255,255,255,0.08);
+  --bg-light:#fff;
+  --text-light:#222;
+  --glass-light:rgba(255,255,255,0.15);
+}
+body {
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:var(--bg-dark);
+  color:var(--text-dark);
+  transition:0.4s;
+}
+body.light-mode {background:var(--bg-light); color:var(--text-light);}
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:1rem;
+}
+header h1 {
+  font-family:'Billabong',cursive;
+  font-size:2.5rem;
+  color:var(--accent);
+  margin:0;
+}
+header button {
+  padding:.5rem 1rem;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:600;
+  background:var(--accent);
+  color:#fff;
+  transition:.3s;
+}
+header button:hover{transform:scale(1.05);}
+main {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:1rem;
+  padding:1rem;
+  max-width:1200px;
+  margin:0 auto 3rem;
+}
+.card {
+  background:var(--glass-dark);
+  border-radius:18px;
+  padding:1rem;
+  box-shadow:0 8px 20px rgba(255,255,255,0.05);
+  transition:.4s;
+}
+body.light-mode .card {
+  background:var(--glass-light);
+  box-shadow:0 8px 20px rgba(0,0,0,0.12);
+}
+h2 {margin:0 0 .6rem 0;font-size:1.1rem;}
+.sobriety-input{
+  width:100%;
+  max-width:320px;
+  padding:.75rem;
+  border-radius:14px;
+  font-size:1rem;
+  border:2px solid var(--accent);
+  text-align:center;
+  background:rgba(255,255,255,0.03);
+  color:inherit;
+}
+body.light-mode .sobriety-input{background:rgba(255,255,255,0.95);color:#222;}
+.time-boxes{display:flex;justify-content:space-between;gap:.6rem;margin-top:.6rem;}
+.time-box{flex:1;background:rgba(255,255,255,0.03);border-radius:12px;padding:.6rem;text-align:center;}
+body.light-mode .time-box{background:rgba(255,111,97,0.1);}
+.time-box span{display:block;font-weight:700;font-size:1.25rem;color:var(--accent);}
+button.primary{
+  padding:.6rem .9rem;
+  border-radius:12px;
+  background:var(--accent);
+  color:#fff;
+  border:none;
+  cursor:pointer;
+  font-weight:700;
+  margin-top:.6rem;
+  transition:.4s;
+}
+button.primary:hover{transform:scale(1.02);}
+.breathing-circle{
+  width:100px;
+  height:100px;
+  margin:1rem auto;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--accent2),var(--accent));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+  font-size:1.2rem;
+  color:#fff;
+  transition: all 4s ease-in-out;
+  text-align:center;
+}
+.habit-item{display:flex;align-items:center;gap:.6rem;margin:.5rem 0;}
+.habit-item input[type="checkbox"]{width:22px;height:22px;accent-color:var(--accent);cursor:pointer;}
+#completeHabitsBtn {
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+#completeHabitsBtn.expand {
+  transform: scale(1.5);
+  box-shadow: 0 0 20px var(--accent), 0 0 40px var(--accent2);
+}
+select#moodSelect{
+  width:100%;
+  padding:.6rem;
+  border-radius:12px;
+  border:1px solid rgba(0,0,0,0.1);
+  text-align:center;
+  margin-bottom:.5rem;
+  background: rgba(255,255,255,0.02);
+  color:inherit;
+  font-weight:500;
+  transition:.3s;
+}
+body.light-mode select#moodSelect{background: rgba(255,255,255,0.95); color:#222;}
+textarea#journalInput{
+  width:90%;
+  max-width:100%;
+  margin:0 auto;
+  display:block;
+  height:120px;
+  border-radius:16px;
+  border:none;
+  padding:.7rem;
+  font-size:0.98rem;
+  color:inherit;
+  resize:vertical;
+  background: rgba(255,255,255,0.02);
+  box-shadow:0 6px 18px rgba(0,0,0,0.3) inset;
+  transition:.3s;
+  text-align:center;
+}
+body.light-mode textarea#journalInput{background: rgba(255,255,255,0.95);color:#222;}
+#journalEntries{
+  max-height:180px;
+  overflow-y:auto;
+  margin-top:.6rem;
+  display:flex;
+  flex-direction:column;
+  gap:.5rem;
+  align-items:center;
+}
+#journalEntries p{
+  background: var(--glass-dark);
+  padding:.6rem;
+  border-radius:12px;
+  margin:0;
+  width:90%;
+  text-align:center;
+}
+body.light-mode #journalEntries p{background:#f1f1f1;}
+#quote, #word, #verse{
+  background-color:#222;
+  color:#fff;
+  padding:.8rem 1rem;
+  border-radius:12px;
+  text-align:center;
+  margin-bottom:.5rem;
+  cursor:pointer;
+  transition:.3s;
+}
+body.light-mode #quote,body.light-mode #word,body.light-mode #verse{
+  background-color: var(--glass-light);
+  color: #222;
+}
+footer{
+  background: rgba(255,255,255,0.02);
+  padding:1.25rem;
+  text-align:center;
+  border-top-left-radius:14px;
+  border-top-right-radius:14px;
+  margin-top:2rem;
+}
+body.light-mode footer{background: rgba(255,255,255,0.15);}
+footer .support-btn {
+  margin-top: 1rem;
+  padding: 0.8rem 1.2rem;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+footer .support-btn:hover { transform: scale(1.05);}
+a{color:var(--accent);text-decoration:none;font-weight:600;}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Morning Flow</h1>
+<button id="modeToggle">Light Mode</button>
+</header>
+
+<main>
+<div class="card">
+<h2>Sobriety Timer</h2>
+<input type="date" id="sobrietyDate" class="sobriety-input" placeholder="Tap here to put date"/>
+<div class="time-boxes">
+<div class="time-box"><span id="days">00</span>Days</div>
+<div class="time-box"><span id="hours">00</span>Hours</div>
+<div class="time-box"><span id="minutes">00</span>Minutes</div>
+<div class="time-box"><span id="seconds">00</span>Seconds</div>
+</div>
+<button class="primary" id="shareSobrietyBtn">Share My Sobriety</button>
+</div>
+
+<div class="card">
+<h2>Box Breathing</h2>
+<div class="breathing-circle" id="breathingCircle">Inhale</div>
+</div>
+
+<div class="card">
+<h2>Daily Habits</h2>
+<div class="habit-item"><input type="checkbox" class="habit-check"> Pray / Reflect</div>
+<div class="habit-item"><input type="checkbox" class="habit-check"> Call Someone</div>
+<div class="habit-item"><input type="checkbox" class="habit-check"> Read Daily Reflection</div>
+<button class="primary" id="completeHabitsBtn">Complete Habits</button>
+</div>
+
+<div class="card">
+<h2>Journal</h2>
+<select id="moodSelect">
+<option value="" disabled selected>Select your mood</option>
+<option value="Happy 😊">Happy 😊</option>
+<option value="Sad 😢">Sad 😢</option>
+<option value="Anxious 😰">Anxious 😰</option>
+<option value="Excited 😃">Excited 😃</option>
+<option value="Grateful 🙏">Grateful 🙏</option>
+<option value="Tired 😴">Tired 😴</option>
+<option value="Angry 😡">Angry 😡</option>
+</select>
+<textarea id="journalInput" placeholder="Write your gratitude or thoughts..."></textarea>
+<button class="primary" id="saveJournalBtn">Save Entry</button>
+<div id="journalEntries"></div>
+</div>
+
+<div class="card">
+<h2>Daily Inspiration</h2>
+<div id="quote">Loading quote...</div>
+<button class="primary" id="nextQuoteBtn">Next Quote</button>
+<h2>Action for Today</h2>
+<div id="word">Loading action...</div>
+<h2>Bible Verse</h2>
+<div id="verse">Loading verse...</div>
+<button class="primary" id="nextVerseBtn">Next Verse</button>
+</div>
+
+<div class="card">
+<h2>Meetings & Big Book</h2>
+<p><a href="https://www.aa.org/pages/en_US/find-aa-resources" target="_blank">Online Meetings</a></p>
+<p><a href="https://www.aa.org/pages/en_US/meeting-guide" target="_blank">In-Person Meetings</a></p>
+<p><a href="https://www.aa.org/pages/en_US/big-book" target="_blank">Digital Big Book</a></p>
+
+<!-- Venmo Donation Button Under Meetings -->
+<div style="text-align:center; margin-top:1rem;">
+<a href="https://venmo.com/u/Corey-Gay-3" target="_blank" class="support-btn">Donate via Venmo</a>
+</div>
+</div>
+
+</main>
+
+<footer>
+<p>Designed by Corey © RunForRecovery Productions</p>
+<p>Follow us: <a href="https://www.instagram.com/reverserunners" target="_blank">Instagram</a> | <a href="https://www.facebook.com/" target="_blank">Facebook</a></p>
+<p>Suicide & Support Hotline: <strong>1-800-273-8255</strong></p>
+</footer>
+
+<script>
+// ===== Mode Toggle =====
+const modeToggle=document.getElementById('modeToggle');
+modeToggle.addEventListener('click',()=>{
+  document.body.classList.toggle('light-mode');
+  modeToggle.textContent=document.body.classList.contains('light-mode')?'Dark Mode':'Light Mode';
+});
+
+// ===== Sobriety Timer =====
+const sInput=document.getElementById('sobrietyDate');
+function updateTimer(){
+  if(!sInput.value) return;
+  const now=new Date(), date=new Date(sInput.value);
+  let diff=now-date;
+  if(diff<0) diff=0;
+  document.getElementById('days').textContent=Math.floor(diff/1000/60/60/24);
+  document.getElementById('hours').textContent=Math.floor(diff/1000/60/60)%24;
+  document.getElementById('minutes').textContent=Math.floor(diff/1000/60)%60;
+  document.getElementById('seconds').textContent=Math.floor(diff/1000)%60;
+}
+sInput.addEventListener('change',updateTimer);
+setInterval(updateTimer,1000);
+document.getElementById('shareSobrietyBtn').addEventListener('click',()=>{
+  if(!sInput.value) alert("Please select a date first.");
+  else alert(`I've been sober since ${sInput.value}`);
+});
+
+// ===== Box Breathing =====
+const circle=document.getElementById('breathingCircle');
+const phases=["Inhale","Hold","Exhale","Hold"];
+let sizes=[100,150,100,150];
+let phase=0;
+function breathe(){
+  circle.textContent=phases[phase];
+  circle.style.width=sizes[phase]+'px';
+  circle.style.height=sizes[phase]+'px';
+  phase=(phase+1)%phases.length;
+}
+setInterval(breathe,4000); breathe();
+
+// ===== Daily Habits =====
+const completeBtn=document.getElementById('completeHabitsBtn');
+completeBtn.addEventListener('click',()=>{
+  const checks=document.querySelectorAll('.habit-check');
+  let allChecked=true;
+  checks.forEach(c=>{if(!c.checked) allChecked=false;});
+  if(allChecked){
+    completeBtn.classList.add('expand');
+    setTimeout(()=>completeBtn.classList.remove('expand'),800);
+  } else alert("Please complete all habits first.");
+});
+
+// ===== Journal =====
+const journalInput=document.getElementById('journalInput');
+const journalEntriesDiv=document.getElementById('journalEntries');
+document.getElementById('saveJournalBtn').addEventListener('click',()=>{
+  if(journalInput.value.trim()==='') return;
+  const p=document.createElement('p');
+  const mood=document.getElementById('moodSelect').value||'';
+  p.textContent=mood + ' - ' + journalInput.value;
+  journalEntriesDiv.prepend(p);
+  journalInput.value='';
+});
+
+// ===== Quotes, Action, Verses =====
+const quotes=[
+"Keep pushing forward!","Small steps every day.","Courage conquers fear","One day at a time",
+"Progress, not perfection","You are stronger than you think","Recovery is a journey, not a race",
+"Believe in yourself and your path","Every sunrise is a new beginning","Let go of what you cannot control"
+];
+const actions=[
+"Take one positive step today","Reach out to a friend","Meditate for 10 minutes","Reflect on gratitude",
+"Set one achievable goal for today","Write down a victory","Focus on breathing and presence"
+];
+const verses=[
+"Philippians 4:13 - I can do all things through Christ who strengthens me.",
+"Jeremiah 29:11 - For I know the plans I have for you, declares the Lord.",
+"Psalm 23:1 - The Lord is my shepherd; I shall not want.",
+"Isaiah 40:31 - Those who hope in the Lord will renew their strength.",
+"Romans 12:12 - Be joyful in hope, patient in affliction, faithful in prayer.",
+"Proverbs 3:5-6 - Trust in the Lord with all your heart."
+];
+let qIndex=0,aIndex=0,vIndex=0;
+const quoteEl=document.getElementById('quote');
+const wordEl=document.getElementById('word');
+const verseEl=document.getElementById('verse');
+function showQuote(){quoteEl.textContent=quotes[qIndex];}
+function showWord(){wordEl.textContent=actions[aIndex];}
+function showVerse(){verseEl.textContent=verses[vIndex];}
+showQuote(); showWord(); showVerse();
+document.getElementById('nextQuoteBtn').addEventListener('click',()=>{qIndex=(qIndex+1)%quotes.length;showQuote();});
+document.getElementById('nextVerseBtn').addEventListener('click',()=>{vIndex=(vIndex+1)%verses.length;showVerse();});
+</script>
+
+</body>
+</html>family:'Poppins',sans-serif; font-size:0.95rem;}
+button{ padding:0.5rem 1rem; border:none; border-radius:12px; background:#FF6F61; color:#fff; font-weight:600; cursor:pointer; margin-top:0.5rem; transition: transform 0.2s;}
+button:hover{transform: scale(1.05);}
+.habit-item{ display:flex; align-items:center; margin:0.5rem 0;}
+.habit-item input[type="checkbox"]{ width:24px; height:24px; margin-right:0.6rem; cursor:pointer; accent-color:#FF6F61; transition: transform 0.2s;}
+.habit-item input[type="checkbox"]:hover{transform: scale(1.2);}
+.breathing-circle{ width:100px; height:100px; margin:1rem auto; border-radius:50%; background: linear-gradient(135deg,#FFD194,#FF6F61); display:flex; align-items:center; justify-content:center; font-weight:600; font-size:1.2rem; color:#fff; transition: width 4s ease-in-out, height 4s ease-in-out;}
+footer{background: rgba(0,0,0,0.2); padding: 1.5rem; text-align:center; border-top: 2px solid #FF6F61;}
+footer a{color:#FF6F61; text-decoration:none; font-weight:600;}
+.start-day-box{ background: rgba(255,255,255,0.12); padding:1rem; border-radius:18px; text-align:center; margin-bottom:1rem; box-shadow:0 6px 15px rgba(0,0,0,0.2);}
+select#moodSelect{ width:100%; border-radius:12px; padding:0.5rem; margin-bottom:0.5rem; border:none; background: rgba(255,255,255,0.08); color:#fff; backdrop-filter: blur(5px); }
+.confetti-piece{position:fixed;width:10px;height:10px;pointer-events:none;z-index:9999;}
+</style>
+</head>
+<body>
+<header>
+<h1>Morning Flow</h1>
+</header>
+<main>
+
+<!-- Sobriety Timer -->
+<div class="card">
+<h2>Sobriety Timer</h2>
+<input type="date" id="sobrietyDate" style="border-radius:15px; padding:0.5rem; border:none; background:rgba(255,255,255,0.1); color:#fff; text-align:center;">
+<div class="time-boxes">
+<div class="time-box"><span id="days">00</span><br>Days</div>
+<div class="time-box"><span id="hours">00</span><br>Hours</div>
+<div class="time-box"><span id="minutes">00</span><br>Minutes</div>
+<div class="time-box"><span id="seconds">00</span><br>Seconds</div>
+</div>
+<button id="shareSobrietyBtn">Share My Sobriety</button>
+</div>
+
+<!-- Daily Reflection -->
+<div class="card start-day-box">
+<h2>Daily Reflection</h2>
+<a href="https://www.aa.org/daily-reflection" target="_blank"><button>Read Daily Reflection</button></a>
+</div>
+
+<!-- Box Breathing -->
+<div class="card">
+<h2>Box Breathing</h2>
+<div class="breathing-circle" id="breathingCircle">Inhale</div>
+</div>
+
+<!-- Daily Habits -->
+<div class="card">
+<h2>Daily Habits</h2>
+<div class="habit-item"><input type="checkbox" class="habit-check"> Pray / Reflect</div>
+<div class="habit-item"><input type="checkbox" class="habit-check"> Call Someone</div>
+<div class="habit-item"><input type="checkbox" class="habit-check"> Read Daily Reflection</div>
+<button id="completeHabitsBtn">Complete Habits</button>
+</div>
+
+<!-- Journal -->
+<div class="card">
+<h2>Journal</h2>
+<label for="moodSelect">How are you feeling today?</label>
+<select id="moodSelect">
+<option value="" disabled selected>Select your mood</option>
+<option value="Happy 😊">Happy 😊</option>
+<option value="Sad 😢">Sad 😢</option>
+<option value="Anxious 😰">Anxious 😰</option>
+<option value="Excited 😃">Excited 😃</option>
+<option value="Grateful 🙏">Grateful 🙏</option>
+<option value="Tired 😴">Tired 😴</option>
+<option value="Angry 😡">Angry 😡</option>
+</select>
+<textarea id="journalInput" placeholder="Write your gratitude or thoughts..."></textarea>
+<div style="display:flex;gap:0.5rem;margin-top:0.5rem;">
+<button id="saveJournalBtn">Save Entry</button>
+</div>
+<div id="journalEntries"></div>
+</div>
+
+<!-- Daily Quote & Bible Verse -->
+<div class="card">
+<h2>Daily Quote</h2>
+<div id="quote">Tap for another quote</div>
+<button id="nextQuoteBtn">Tap for another quote</button>
+<h2>Action for Today</h2>
+<div id="word">Take one positive step today.</div>
+<h2>Bible Verse</h2>
+<div id="verse">Tap for another verse</div>
+<button id="nextVerseBtn">Tap for another verse</button>
+</div>
+
+<!-- Meetings & Big Book -->
+<div class="card">
+<h2>Meetings & Big Book</h2>
+<p><a href="https://www.aa.org/pages/en_US/find-aa-resources" target="_blank">Online Meetings</a></p>
+<p><a href="https://www.aa.org/pages/en_US/meeting-guide" target="_blank">In-Person Meetings</a></p>
+<p><a href="https://share.google/C3Sj4Qc2yk8mIjMtV" target="_blank">Digital Big Book</a></p>
+</div>
+
+</main>
+
+<footer>
+<p>Designed by Corey © RunForRecovery Productions</p>
+<p>Follow us: <a href="https://www.instagram.com/reverserunners" target="_blank">Instagram</a> | <a href="https://www.facebook.com/" target="_blank">Facebook</a></p>
+<p>Suicide & Support Hotline: <strong>1-800-273-8255</strong></p>
+</footer>
+
+<script>
+// ===== SOBRIETY TIMER =====
+const sobrietyDateInput = document.getElementById('sobrietyDate');
+function updateTimer() {
+    if(!sobrietyDateInput.value) return;
+    const now = new Date();
+    const date = new Date(sobrietyDateInput.value);
+    let diff = now - date;
+    if(diff < 0) diff = 0;
+    document.getElementById('days').textContent = Math.floor(diff/1000/60/60/24);
+    document.getElementById('hours').textContent = Math.floor(diff/1000/60/60)%24;
+    document.getElementById('minutes').textContent = Math.floor(diff/1000/60)%60;
+    document.getElementById('seconds').textContent = Math.floor(diff/1000)%60;
+}
+sobrietyDateInput.addEventListener('change', updateTimer);
+setInterval(updateTimer, 1000);
+document.getElementById('shareSobrietyBtn').addEventListener('click',()=>alert(`I've been sober since ${sobrietyDateInput.value || 'N/A'}`));
+
+// ===== BOX BREATHING =====
+const circle = document.getElementById('breathingCircle');
+const phases = [
+    { name: "Inhale", size: 150 },
+    { name: "Hold", size: 150 },
+    { name: "Exhale", size: 100 },
+    { name: "Hold", size: 100 }
+];
+let currentPhase = 0;
+function nextPhase() {
+    const phase = phases[currentPhase];
+    circle.textContent = phase.name;
+    circle.style.width = phase.size + "px";
+    circle.style.height = phase.size + "px";
+    currentPhase = (currentPhase + 1) % phases.length;
+}
+nextPhase();
+setInterval(nextPhase, 4000);
+
+// ===== DAILY HABITS =====
+function createConfetti() {
+    for(let i=0;i<50;i++){
+        const c=document.createElement('div');
+        c.classList.add('confetti-piece');
+        c.style.left=Math.random()*window.innerWidth+'px';
+        c.style.backgroundColor=`hsl(${Math.random()*360},100%,50%)`;
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),2000);
+    }
+}
+document.getElementById('completeHabitsBtn').addEventListener('click',()=>{
+    const checks=document.querySelectorAll('.habit-check');
+    let allChecked=true;
+    checks.forEach(c=>{if(!c.checked) allChecked=false;});
+    if(allChecked){createConfetti(); alert("Well done! All habits completed!");}
+    else alert("Please complete all habits first.");
+});
+
+// ===== JOURNAL =====
+const journalInput = document.getElementById('journalInput');
+const journalEntriesDiv = document.getElementById('journalEntries');
+document.getElementById('saveJournalBtn').addEventListener('click', ()=>{
+    if(journalInput.value.trim()==='') return;
+    const p=document.createElement('p');
+    const mood=document.getElementById('moodSelect').value || '';
+    p.textContent=mood + ' - ' + journalInput.value;
+    journalEntriesDiv.prepend(p);
+    journalInput.value='';
+});
+
+// ===== QUOTES & VERSES =====
+const quotes=[
+"Keep pushing forward!","Small steps every day.","Courage conquers fear","One day at a time",
+"Progress, not perfection","You are stronger than you think","Recovery is a journey, not a race",
+"Believe in yourself and your path","Every sunrise is a new beginning","Let go of what you cannot control",
+"Strength grows in moments of challenge","Your story is not over yet","Change is possible, one choice at a time",
+"Focus on what you can do today","Gratitude turns what we have into enough","Healing is not linear",
+"Small victories lead to big wins","Stay present, breathe, and move forward","You are capable of more than you imagine","Hope is stronger than fear"
+];
+const verses=[
+"Philippians 4:13 - I can do all things through Christ who strengthens me.",
+"Jeremiah 29:11 - For I know the plans I have for you, declares the Lord.",
+"Psalm 23:1 - The Lord is my shepherd; I shall not want.",
+"Isaiah 40:31 - Those who hope in the Lord will renew their strength.",
+"Romans 12:12 - Be joyful in hope, patient in affliction, faithful in prayer."
+];
+let quoteIndex=0;
+let verseIndex=0;
+document.getElementById('nextQuoteBtn').addEventListener('click',()=>{
+    quoteIndex=(quoteIndex+1)%quotes.length;
+    document.getElementById('quote').textContent=quotes[quoteIndex];
+});
+document.getElementById('nextVerseBtn').addEventListener('click',()=>{
+    verseIndex=(verseIndex+1)%verses.length;
+    document.getElementById('verse').textContent=verses[verseIndex];
+});
+</script>
+</body>
+</html>
